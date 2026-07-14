@@ -164,6 +164,7 @@ calamares-config
 kpmcore
 yaml-cpp
 libpwquality
+wmctrl
 
 ################################################################################
 # SYSTEM UTILITIES
