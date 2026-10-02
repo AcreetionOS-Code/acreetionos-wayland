@@ -110,7 +110,6 @@ libinput
 # DISPLAY MANAGER
 ################################################################################
 lightdm
-lightdm-slick-greeter
 
 ################################################################################
 # CINNAMON DESKTOP ENVIRONMENT
@@ -161,7 +160,7 @@ kcrash
 # CALAMARES INSTALLER - System installer and dependencies
 ################################################################################
 calamares
-calamares-config
+calamares-config-wayland
 kpmcore
 yaml-cpp
 libpwquality
