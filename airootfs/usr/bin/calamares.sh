@@ -8,7 +8,7 @@ cp /mkinitcpio/mkinitcpio.conf /etc/mkinitcpio.conf
 
 pacman -Sy
 sudo pacman -S pacman --noconfirm --overwrite '*'
-sudo pacman -S calamares-config --noconfirm --overwrite '*'
+sudo pacman -S calamares-config-wayland --noconfirm --overwrite '*'
 
 # Run through XWayland (not a native Wayland surface) so wmctrl below can
 # find and maximize the window - Cinnamon's Wayland/Muffin session gives
