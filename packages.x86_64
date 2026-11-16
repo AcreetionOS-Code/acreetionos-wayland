@@ -375,3 +375,6 @@ dmraid
 bootfix
 gcc
 inetutils
+nvidia-open-dkms
+nvidia-utils
+nvidia-settings
