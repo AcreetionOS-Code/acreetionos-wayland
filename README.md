@@ -1,40 +1,51 @@
-# AcreetionOS Cinnamon — Wayland Edition
+# AcreetionOS Linux Number 1
+# copyright 2025
+Welcome to AcreetionOS Linux, an open-source project aimed at providing the user a stable and up-to-date experience.
 
-## Cancelled — Archived
+Download ISO here: https://acreetionos.org
 
-**This edition was cancelled before it shipped. This repository is archived and read-only; the Wayland direction for AcreetionOS has been dropped entirely.**
+## Project Overview
 
-For working AcreetionOS Cinnamon builds, see the sibling editions:
+AcreetionOS Linux is a community-driven effort to build a lightweight, versatile Linux distribution. AcreetionOS Linux is currently based on Arch Linux, but the future goal is to be a parallel* distribution with our own base. Our goal is to provide a solid foundation for both everyday users and developers, with a focus on simplicity, ease of use, and stability; all while keeping packages up to date.
 
-- **X11** — Standard X.Org Server edition (recommended).
-- **XLibre** — XLibre (xorg-server fork) edition.
+## Features
 
-## Why we cancelled it
+- Lightweight base system
+- Standardized Package Selection
+- User-friendly installation process
+- x86_64 friendly.
 
-This edition started as a placeholder because Cinnamon's Wayland support was still maturing upstream. While we waited, the other Wayland editions of AcreetionOS gave us a long, hard look at what Wayland actually means for our users — and the answer was: not our mission.
+## Getting Started
 
-AcreetionOS exists so that ordinary people get an Arch-based desktop that simply works, every single login. The Wayland editions never got close:
+To get started with AcreetionOS Linux, you can:
 
-- **Never stable enough.** Across every Wayland compositor we tried, sessions failed to start on common hardware, crashes took down the whole desktop instead of one window, and each upstream release reshuffled what broke next.
-- **Ease of access went backwards.** Screen readers, on-screen keyboards, remote assistance, and multi-monitor setups all regressed under Wayland on exactly the machines our community runs.
-- **Never easy enough for normal people.** When a Wayland session breaks, fixing it means environment variables, compositor flags, and log archaeology — developer work we refuse to push onto non-technical users.
+1. Download the latest ISO from our [Website](https://acreetionos.org)!
+2. Create a bootable USB drive using tools like [Etcher]("https://etcher.balena.io/#download-etcher"), [Rufus]("https://rufus.ie/en/"), or [Ventoy]("https://ventoy.net/en/index.html").
+3. Boot from the USB drive and follow the installation instructions
 
-It simply will never be stable enough for ease of access, or easy enough for normal people, within any timeframe we consider acceptable. So rather than build another placeholder toward a goal we no longer believe in, we are cancelling this edition outright and putting everything into the proven X11/XLibre desktops where AcreetionOS delivers on its promise.
+*     Ventoy MUST use GRUB MODE 2, if you use grub by its self will not boot correctly if at all.*
+## Contributing
 
-The rest of this README is kept as historical record.
+We welcome contributions from the community! Please see our [Contributing Guide]("https://github.com/AcreetionOS/AcreetionOSDocumentationPlan/blob/main/documentation/contributor-guide.md") file for guidelines on how to get involved.
 
----
+## Roadmap
 
-## About AcreetionOS
-
-AcreetionOS Linux is a community-driven, lightweight, and versatile distribution. It is currently **based on Arch Linux**, with the long-term goal of becoming a parallel\* distribution with its own base. AcreetionOS ships **self-managed repositories** hosted at `iso.acreetionos.org:8448` rather than consuming upstream Arch — a deliberate stability mechanism for end users.
+Our current goal is to release a stable distribution by the end of 2026. Check out our [project road map](https://github.com/cobra3282000/acreetionos/projects) for more details on upcoming features and milestones.
 
 ## Project Information
 
-- **Status:** Cancelled — never implemented
-- **License:** GPL-3.0 (project-wide)
-- **Maintainers:** Darren Clift (@cobra3282000), Natalie Spiva (@spivanatalie64)
+- **Project Status:** In active development
+- **License:** GPL-3.0
+- **Maintainers:** Darren Clift (@cobra3282000), Johnathan Spiva (@sprunglesongithub) or (@Sprungles)
 
----
 
-\* *Parallel distribution: a distribution similar to, but with a different goal set than, its upstream.*
+## Contact
+
+For questions, suggestions, or support, please [open an issue](https://github.com/cobra3282000/acreetionos/issues) on our GitHub repository.
+
+Thank you for your interest in AcreetionOS Linux!
+
+
+## Definitions:
+
+*Parallel Distribution: A distribution similar to, but having a different goal and future goal set.

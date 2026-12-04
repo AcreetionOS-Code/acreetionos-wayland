@@ -2,29 +2,61 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## What this repo is
+## Project Overview
 
-This is the **Wayland edition placeholder** of AcreetionOS Cinnamon — one of three sibling display-server variants in the wider `AcreetionOS-Cinnamon` workspace (the others are `X11/` and `XLibre/`). See [`../CLAUDE.md`](../CLAUDE.md) for the workspace-level overview, including the rationale for the self-managed AcreetionOS repositories and how the three variants relate.
+AcreetionOS is an Arch Linux-based distribution that creates bootable ISO images using the archiso framework. The project builds a live Linux distribution with Cinnamon desktop environment, targeting x86_64 architecture with custom configurations and packages.
 
-**Nothing is built here yet.** This directory exists to reserve a slot for the future Wayland Cinnamon edition. For working AcreetionOS Cinnamon builds today, see `../X11/` (recommended) or `../XLibre/`.
+## Build Commands
 
-## What Wayland is
+### Primary Build Process
+- **Full build**: `./build.sh` - Cleans workspace and builds ISO
+- **Manual build**: `./mkarchiso.sh` - Runs mkarchiso directly
+- **Clean workspace**: `./refresh.sh` - Removes work/ and out/ directories
 
-Wayland is the modern display protocol designed to replace the X Window System. Created by Kristian Høgsberg (Red Hat) in 2008, it merges the display server and compositor into a single process, uses direct client-side rendering, and offers stronger isolation and per-frame correctness than X. It is now the default session on most major distros (Fedora, Ubuntu, Debian, RHEL) and on GNOME and KDE Plasma.
+### Build Process Details
+1. `refresh.sh` removes previous build artifacts (work/, out/)
+2. `mkarchiso.sh` calls the archiso build system with AcreetionOS label
+3. Final ISO is output to `../ISO/` directory
+4. Build uses custom `pacman.conf` for package management
 
-## Why no build yet
+## Architecture
 
-Cinnamon's Wayland support is still maturing upstream. This edition is pending. Once work begins, it will follow the same `archiso` profile pattern as the X11 and XLibre variants:
+### Key Configuration Files
+- **profiledef.sh**: Main archiso profile configuration defining ISO metadata, boot modes, and file permissions
+- **packages.x86_64**: Complete package list for the distribution (250+ packages)
+- **pacman.conf**: Custom Pacman configuration for package management
+- **bootstrap_packages.x86_64**: Bootstrap packages for initial system
 
-- `profiledef.sh` defining ISO metadata + `file_permissions`
-- `packages.x86_64` listing the Cinnamon + Wayland stack
-- `pacman.conf` pointing at the AcreetionOS self-managed repositories
-- `airootfs/` overlay with installer scripts and Cinnamon configuration
-- `grub/` / `efiboot/` (likely no `syslinux/` if BIOS support is dropped)
+### Directory Structure
+- **airootfs/**: Root filesystem overlay that becomes the live system
+  - `etc/`: System configuration files
+  - `usr/`: User binaries, scripts, and local customizations
+  - `root/`: Root user files and installation scripts
+  - `cinnamon-configs/`: Desktop environment customizations
+- **grub/**: GRUB bootloader configuration
+- **syslinux/**: SYSLINUX bootloader configuration
+- **efiboot/**: EFI boot configuration
 
-When starting that work, the easiest path is to copy `../X11/` as a baseline and swap the package stack — but be deliberate about which X11-variant extras (web pages, chatbot, etc.) should and shouldn't carry over.
+### Key Features
+- Uses squashfs compression with xz and x86 BCJ filter optimization
+- Supports both BIOS and UEFI boot modes (32-bit and 64-bit)
+- Includes Calamares installer (calamares-git package)
+- Pre-configured with Cinnamon desktop, Firefox, development tools
+- Custom installation and post-installation scripts in airootfs/usr/bin/
 
-## Notes when editing
+### Package Management
+The distribution includes:
+- Base Arch packages and kernel
+- Cinnamon desktop environment
+- Development tools (base-devel, git, python, rust, nodejs)
+- Hardware support (various firmware packages, drivers)
+- System utilities and networking tools
+- Custom AUR packages (calamares-git, calamares-config)
 
-- This is one of three parallel variants. The other two are independent git repos / archiso profiles — changes here don't propagate.
-- Do **not** add Arch upstream repos to any future `pacman.conf` here: per the X11 variant's `Changes.md`, doing so breaks the AcreetionOS keyring.
+## Development Notes
+
+- Build process requires sudo privileges for archiso operations
+- ISO builds are resource-intensive and create large work directories
+- Package list can be modified by editing packages.x86_64
+- Custom scripts and configurations go in airootfs/ overlay
+- File permissions are explicitly defined in profiledef.sh
