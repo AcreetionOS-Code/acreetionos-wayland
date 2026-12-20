@@ -1,0 +1,11 @@
+# Build directories (when this variant has a build)
+work/
+out/
+
+# Compiled binaries
+mkarchiso_wrapper
+*.o
+
+# Backup files
+*.bak
+*.save
